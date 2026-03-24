@@ -1,0 +1,17 @@
+{
+  "name": "ordify-zapier",
+  "version": "0.0.1",
+  "description": "Zapier integration for Ordify APIs",
+  "main": "index.js",
+  "scripts": {
+    "test": "node -e \"require('./index'); console.log('Zapier app loaded')\"",
+    "lint": "echo \"No lint configured\""
+  },
+  "dependencies": {
+    "zapier-platform-core": "17.7.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
