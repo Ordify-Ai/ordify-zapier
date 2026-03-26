@@ -15,8 +15,8 @@ module.exports = {
   key: 'get_task',
   noun: 'Task',
   display: {
-    label: 'Get Task',
-    description: 'Get task status via GET /jobs/{job_id}',
+    label: 'Get Job Status',
+    description: 'Get job status via GET /jobs/{job_id}',
   },
   operation: {
     inputFields: [{ key: 'job_id', label: 'Job ID', type: 'string', required: true }],

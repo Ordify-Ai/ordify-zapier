@@ -1,6 +1,6 @@
 {
   "name": "ordify-zapier",
-  "version": "0.0.2",
+  "version": "0.0.7",
   "description": "Zapier integration for Ordify APIs",
   "main": "index.js",
   "scripts": {

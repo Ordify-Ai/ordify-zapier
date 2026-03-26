@@ -34,12 +34,34 @@ const parseSseText = (raw) => {
   return { text, chunks };
 };
 
-const throwForResponse = (response, context) => {
+const getResponseText = async (response) => {
+  if (!response) return '';
+  if (typeof response.content === 'string') return response.content;
+  if (typeof response.data === 'string') return response.data;
+  if (response.data && typeof response.data === 'object') {
+    try {
+      return JSON.stringify(response.data);
+    } catch (_) {
+      return '';
+    }
+  }
+  if (typeof response.text === 'function') {
+    try {
+      return await response.text();
+    } catch (_) {
+      return '';
+    }
+  }
+  return '';
+};
+
+const throwForResponse = async (response, context) => {
   if (response.status >= 200 && response.status < 300) return;
+  const responseText = await getResponseText(response);
   const detail =
     response.data?.detail ||
     response.data?.message ||
-    response.content ||
+    responseText ||
     response.statusText ||
     'Request failed';
   throw new Error(`${context} failed (${response.status}): ${detail}`);
@@ -55,11 +77,11 @@ const requestWithRetry = async (z, request, context, maxRetries = 2) => {
     if (response.status < 400) return response;
     const retryable = response.status === 429 || response.status >= 500;
     if (!retryable || attempt === maxRetries) {
-      throwForResponse(response, context);
+      await throwForResponse(response, context);
     }
     await sleep((attempt + 1) * 1000);
   }
-  throwForResponse(lastResponse, context);
+  await throwForResponse(lastResponse, context);
 };
 
 module.exports = {
@@ -67,6 +89,7 @@ module.exports = {
   normalizeBaseUrl,
   buildHeaders,
   parseSseText,
+  getResponseText,
   throwForResponse,
   requestWithRetry,
 };

@@ -22,7 +22,7 @@ const perform = async (z, bundle) => {
     ...row,
   }));
   return {
-    id: `${Date.now()}`,
+    id: 'crew_list',
     count: crews.length,
     crews,
   };
@@ -38,7 +38,7 @@ module.exports = {
   operation: {
     perform,
     sample: {
-      id: 'list_123',
+      id: 'crew_list',
       count: 1,
       crews: [
         {

@@ -15,7 +15,7 @@ module.exports = {
   key: 'get_task_result',
   noun: 'Task Result',
   display: {
-    label: 'Get Task Result',
+    label: 'Get Job Result',
     description: 'Get completed task output via GET /jobs/{job_id}/result',
   },
   operation: {
