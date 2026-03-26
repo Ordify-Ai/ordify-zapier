@@ -17,10 +17,15 @@ const perform = async (z, bundle) => {
       })
     : rows;
 
-  return filtered.map((row, index) => ({
+  const crews = filtered.map((row, index) => ({
     id: row.id || row.crew_id || row.slug || `${index}`,
     ...row,
   }));
+  return {
+    id: `${Date.now()}`,
+    count: crews.length,
+    crews,
+  };
 };
 
 module.exports = {
@@ -33,10 +38,16 @@ module.exports = {
   operation: {
     perform,
     sample: {
-      id: 'crew_123',
-      crew_id: 'crew_123',
-      name: 'Research Crew',
-      description: 'Research and summarize topics',
+      id: 'list_123',
+      count: 1,
+      crews: [
+        {
+          id: 'crew_123',
+          crew_id: 'crew_123',
+          name: 'Research Crew',
+          description: 'Research and summarize topics',
+        },
+      ],
     },
   },
 };

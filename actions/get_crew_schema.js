@@ -8,7 +8,7 @@ const perform = async (z, bundle) => {
     url: `${baseUrl}/a2a/${encodeURIComponent(crewId)}`,
     headers: buildHeaders(bundle),
   }, 'Get Crew Schema');
-  return [{ id: crewId, crew_id: crewId, ...response.data }];
+  return { id: crewId, crew_id: crewId, ...response.data };
 };
 
 module.exports = {

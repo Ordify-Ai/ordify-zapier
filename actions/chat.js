@@ -27,15 +27,13 @@ const perform = async (z, bundle) => {
 
   const raw = response.content || '';
   const parsed = parseSseText(raw);
-  return [
-    {
-      id: `${Date.now()}`,
-      text: parsed.text,
-      chunk_count: parsed.chunks.length,
-      chunks: parsed.chunks,
-      raw,
-    },
-  ];
+  return {
+    id: `${Date.now()}`,
+    text: parsed.text,
+    chunk_count: parsed.chunks.length,
+    chunks: parsed.chunks,
+    raw,
+  };
 };
 
 module.exports = {

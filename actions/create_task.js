@@ -33,7 +33,7 @@ const perform = async (z, bundle) => {
     throw new Error('Create Task response missing job_id');
   }
 
-  return [{ id: data.job_id, crew_id: crewId, ...data }];
+  return { id: data.job_id, crew_id: crewId, ...data };
 };
 
 module.exports = {

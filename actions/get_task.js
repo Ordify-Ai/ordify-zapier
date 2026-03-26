@@ -8,7 +8,7 @@ const perform = async (z, bundle) => {
     url: `${baseUrl}/jobs/${encodeURIComponent(jobId)}`,
     headers: buildHeaders(bundle),
   }, 'Get Task');
-  return [{ id: jobId, job_id: jobId, ...response.data }];
+  return { id: jobId, job_id: jobId, ...response.data };
 };
 
 module.exports = {
