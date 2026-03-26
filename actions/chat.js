@@ -86,8 +86,7 @@ module.exports = {
                 label: 'Agent ID',
                 type: 'string',
                 required: true,
-                helpText: 'Required when using Specific Agent Chat',
-                dynamic: 'search_agents.id.name',
+                helpText: 'Required when using Specific Agent Chat (enter exact agent ID)',
               }]
             : []),
           { key: 'context', label: 'Context', type: 'text', required: false },

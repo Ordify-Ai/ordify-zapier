@@ -36,18 +36,18 @@ const parseSseText = (raw) => {
 
 const getResponseText = async (response) => {
   if (!response) return '';
-  if (typeof response.content === 'string') return response.content;
+  // IMPORTANT: never touch response.content here; in raw mode Zapier throws on access.
+  if (typeof response.text === 'function') {
+    try {
+      return await response.text();
+    } catch (_) {
+      // Fallbacks below handle non-raw JSON responses.
+    }
+  }
   if (typeof response.data === 'string') return response.data;
   if (response.data && typeof response.data === 'object') {
     try {
       return JSON.stringify(response.data);
-    } catch (_) {
-      return '';
-    }
-  }
-  if (typeof response.text === 'function') {
-    try {
-      return await response.text();
     } catch (_) {
       return '';
     }

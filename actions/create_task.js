@@ -33,11 +33,18 @@ const perform = async (z, bundle) => {
 
   const payload = {
     role: 'user',
-    parts: [
-      { kind: 'text', text: bundle.inputData.message },
-      ...(Object.keys(inputData).length > 0 ? [{ kind: 'data', data: inputData }] : []),
-    ],
+    parts: [],
   };
+  const message = String(bundle.inputData.message || '').trim();
+  if (message) {
+    payload.parts.push({ kind: 'text', text: message });
+  }
+  if (Object.keys(inputData).length > 0) {
+    payload.parts.push({ kind: 'data', data: inputData });
+  }
+  if (payload.parts.length === 0) {
+    throw new Error('Provide either message or input_data_json');
+  }
 
   const response = await requestWithRetry(z, {
     method: 'POST',
@@ -110,7 +117,7 @@ module.exports = {
         const mode = bundle.inputData?.execution_mode || 'async';
         return [
           { key: 'crew_id', label: 'Crew ID', type: 'string', required: true },
-          { key: 'message', label: 'Message', type: 'text', required: true },
+          { key: 'message', label: 'Message', type: 'text', required: false },
           {
             key: 'input_data_json',
             label: 'Input Data JSON',
