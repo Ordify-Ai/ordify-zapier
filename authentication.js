@@ -21,14 +21,14 @@ module.exports = {
       type: 'string',
       required: true,
       default: 'https://r.ordify.ai/',
-      helpText: 'Ordify API base URL',
+      helpText: 'Ordify API base URL. Example: https://r.ordify.ai/',
     },
     {
       key: 'api_key',
       label: 'API Key',
       type: 'password',
       required: true,
-      helpText: 'Ordify API key sent via api-key header',
+      helpText: 'Create your key in Ordify settings. Sent in the api-key header.',
     },
   ],
 };

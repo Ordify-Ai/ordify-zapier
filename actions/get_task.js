@@ -19,7 +19,14 @@ module.exports = {
     description: 'Get job status via GET /jobs/{job_id}',
   },
   operation: {
-    inputFields: [{ key: 'job_id', label: 'Job ID', type: 'string', required: true }],
+    inputFields: [
+      {
+        key: 'job_id',
+        label: 'Job ID',
+        type: 'string',
+        required: true,
+      },
+    ],
     perform,
     sample: {
       id: 'job_123',

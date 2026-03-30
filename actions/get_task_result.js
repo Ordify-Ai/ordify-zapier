@@ -19,7 +19,14 @@ module.exports = {
     description: 'Get completed task output via GET /jobs/{job_id}/result',
   },
   operation: {
-    inputFields: [{ key: 'job_id', label: 'Job ID', type: 'string', required: true }],
+    inputFields: [
+      {
+        key: 'job_id',
+        label: 'Job ID',
+        type: 'string',
+        required: true,
+      },
+    ],
     perform,
     sample: {
       id: 'job_123',

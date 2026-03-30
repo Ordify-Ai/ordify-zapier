@@ -19,7 +19,14 @@ module.exports = {
     description: 'Get crew schema and agent card from /a2a/{crew_id}',
   },
   operation: {
-    inputFields: [{ key: 'crew_id', label: 'Crew ID', type: 'string', required: true }],
+    inputFields: [
+      {
+        key: 'crew_id',
+        label: 'Crew ID',
+        type: 'string',
+        required: true,
+      },
+    ],
     perform,
     sample: {
       id: 'crew_123',

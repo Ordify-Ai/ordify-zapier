@@ -127,7 +127,12 @@ module.exports = {
       (z, bundle) => {
         const mode = bundle.inputData?.execution_mode || 'async';
         return [
-          { key: 'crew_id', label: 'Crew ID', type: 'string', required: true },
+          {
+            key: 'crew_id',
+            label: 'Crew ID',
+            type: 'string',
+            required: true,
+          },
           { key: 'message', label: 'Message', type: 'text', required: false },
           {
             key: 'input_data_json',
