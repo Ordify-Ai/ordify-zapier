@@ -19,14 +19,23 @@ const perform = async (z, bundle) => {
   const baseUrl = normalizeBaseUrl(bundle.authData.base_url);
   const crewId = bundle.inputData.crew_id;
   const executionMode = bundle.inputData.execution_mode || 'async';
+  const inputDataRaw = bundle.inputData.input_data_json;
+  const inputDataProvided =
+    inputDataRaw !== undefined &&
+    inputDataRaw !== null &&
+    String(inputDataRaw).trim() !== '';
   let inputData = {};
-  if (bundle.inputData.input_data_json) {
+  if (inputDataProvided) {
     try {
-      inputData = JSON.parse(bundle.inputData.input_data_json);
+      inputData = JSON.parse(String(inputDataRaw));
     } catch (error) {
       throw new Error('input_data_json must be valid JSON object text');
     }
-    if (typeof inputData !== 'object' || inputData === null || Array.isArray(inputData)) {
+    // Treat explicit JSON null as "no structured input".
+    if (inputData === null) {
+      inputData = {};
+    }
+    if (typeof inputData !== 'object' || Array.isArray(inputData)) {
       throw new Error('input_data_json must be a JSON object');
     }
   }
@@ -39,11 +48,13 @@ const perform = async (z, bundle) => {
   if (message) {
     payload.parts.push({ kind: 'text', text: message });
   }
-  if (Object.keys(inputData).length > 0) {
+  // If user explicitly provided input_data_json (including "{}"), send it.
+  if (inputDataProvided || Object.keys(inputData).length > 0) {
     payload.parts.push({ kind: 'data', data: inputData });
   }
+  // Allow no-message/no-input crews to run with an empty data payload.
   if (payload.parts.length === 0) {
-    throw new Error('Provide either message or input_data_json');
+    payload.parts.push({ kind: 'data', data: {} });
   }
 
   const response = await requestWithRetry(z, {
