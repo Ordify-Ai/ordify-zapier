@@ -12,6 +12,10 @@ const searchAgents = require('./searches/list_agents');
 module.exports = {
   version: require('./package.json').version,
   platformVersion: require('zapier-platform-core').version,
+  flags: {
+    // Keep user-provided input values unchanged across all operations.
+    cleanInputData: false,
+  },
   authentication,
   beforeRequest: [],
   afterResponse: [],

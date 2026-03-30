@@ -1,6 +1,6 @@
 {
   "name": "ordify-zapier",
-  "version": "0.0.12",
+  "version": "0.0.1",
   "description": "Ordify is an AI automation platform for agent chat, crews, and async jobs.",
   "main": "index.js",
   "scripts": {
